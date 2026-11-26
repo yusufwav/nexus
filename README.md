@@ -1,133 +1,271 @@
-# Main
+# Nexus Tutoring
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines Next.js, Self, and more.
+**An AI-powered university learning platform built to make studying more accessible, interactive, and personalised.**
+
+Nexus Tutoring is an educational platform designed initially for university Computer Science students. It combines AI-assisted tutoring, course materials, and interactive learning tools across two applications: a full-stack web platform and a native Android application.
+
+The project explores how AI can be integrated into the learning process while maintaining a focus on accessibility, usability, and practical educational value.
+
+<p align="center">
+  <img src="Screenshot Landing.png" width="100%" />
+</p>
+
+**Live application:** https://nexus-tutoring.vercel.app/  
+**Repository:** https://github.com/yusufwav/nexus
+
+---
+
+## Overview
+
+University students often have to navigate fragmented learning resources, independently interpret difficult concepts, and find effective ways to practise what they learn.
+
+Nexus aims to bring these activities into one environment.
+
+Rather than functioning solely as an AI chatbot, the platform combines educational content, contextual AI assistance, and tools for active learning.
+
+The project currently consists of two separate applications with different architectural approaches:
+
+- **Web application:** A full-stack platform built with Next.js, PostgreSQL, and BYOK-powered AI functionality.
+- **Android application:** An offline-first mobile application built with React Native and Expo, featuring local content storage, practice assessments, and learning progress tracking.
 
 ## Features
 
-- **TypeScript** - For type safety and improved developer experience
-- **Next.js** - Full-stack React framework
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **Shared UI package** - shadcn/ui primitives live in `packages/ui`
-- **Drizzle** - TypeScript-first ORM
-- **PostgreSQL** - Database engine
-- **Authentication** - Better-Auth
-- **Turborepo** - Optimized monorepo build system
-- **PWA** - Progressive Web App support
+### AI-Assisted Learning
+
+- AI-powered tutoring through BYOK.
+- Conversational assistance for understanding academic concepts.
+- Streaming AI responses.
+- Tool-calling capabilities for structured interactions.
+- Support for user-provided AI provider keys.
+
+### Learning Materials
+
+- Organised course and module content.
+- Shared educational notes and resources.
+- Note-retrieval infrastructure for contextual AI assistance.
+- Local content access on Android.
+
+### Interactive Learning
+
+- Practice quizzes and assessments.
+- Explanations accompanying answers.
+- Learning progress tracking on Android.
+- Accuracy tracking and identification of weaker modules.
+- Saved reading positions to support continued learning.
+
+### Accessibility and Security
+
+- Offline-first Android architecture.
+- Local data persistence using SQLite.
+- Secure storage of sensitive credentials.
+- Authentication and access controls on the web platform.
+- Usage restrictions and rate-limiting mechanisms.
+
+---
+
+## Applications and Architecture
+
+Nexus uses separate implementations for its web and Android applications. Although they share the same educational purpose, their architectures are designed around the requirements of their respective platforms.
+
+### Web Application
+
+<p align="center">
+  <img src="Screenshot Dashboard.png" width="100%" />
+</p>
+
+<p align="center">
+  <img src="Screenshot Tutor.png" width="100%" />
+</p>
+
+The web application is a full-stack Next.js application with a PostgreSQL database.
+
+Key components include:
+
+- **Frontend:** Next.js, React, TypeScript and Tailwind CSS.
+- **Database:** PostgreSQL, hosted through Neon.
+- **ORM:** Drizzle ORM.
+- **Authentication:** Better Auth.
+- **AI integration:** BYOK - OpenRouter built in as a default.
+- **Deployment:** Vercel.
+
+The application includes authentication, module access controls, chat history, AI usage management, and infrastructure for retrieving relevant educational notes.
+
+User-provided AI provider keys are encrypted using AES-256-GCM before being stored in the database.
+
+### Android Application
+
+<p align="center">
+  <img src="Mobile Login.jpg" width="33%" />
+  <img src="Mobile Home.jpg" width="33%" />
+  <img src="Mobile Tutor.jpg" width="33%" />
+</p>
+
+The Android application is built separately using Expo and React Native, with an emphasis on local-first functionality.
+
+Key components include:
+
+- **Framework:** React Native and Expo.
+- **Language:** TypeScript.
+- **Navigation:** Expo Router.
+- **Local database:** SQLite.
+- **Credential storage:** Expo SecureStore.
+- **AI integration:** BYOK.
+
+Its offline-first approach allows educational content and learning activities to remain accessible without a continuous internet connection. AI functionality still requires network access.
+
+The Android application also provides interactive practice, answer explanations, progress tracking, and local note searching.
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Languages | TypeScript, SQL |
+| Web | Next.js, React, Tailwind CSS |
+| Mobile | React Native, Expo, Expo Router |
+| Backend | Next.js, Node.js |
+| Database | PostgreSQL, SQLite, Neon |
+| ORM | Drizzle ORM |
+| Authentication | Better Auth |
+| AI | BYOK, LLM integration, tool calling |
+| Security | AES-256-GCM, SecureStore |
+| Deployment | Vercel |
+| Development | Git, GitHub, pnpm, Turborepo |
+
+---
+
+## Repository Structure
+
+The repository contains the web application and shared backend packages. The Android application is maintained in a separate branch.
+
+```text
+nexus/
+├── apps/
+│   └── web/             # Next.js web application
+│
+├── packages/
+│   ├── ui/              # Shared UI components
+│   ├── auth/            # Authentication configuration
+│   └── db/              # Database schema and queries
+│
+└── ...
+```
+
+The Android implementation is available in the `mobile` branch.
+
+---
 
 ## Getting Started
 
-First, install the dependencies:
+The following instructions apply to the web application.
+
+### Prerequisites
+
+- Node.js
+- pnpm
+- PostgreSQL database
+- OpenRouter API key
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/yusufwav/nexus.git
+cd nexus
+```
+
+Install dependencies:
 
 ```bash
 pnpm install
 ```
 
-## Database Setup
+### Environment Configuration
 
-This project uses PostgreSQL with Drizzle ORM.
+Configure the environment variables using the application's environment schema and local environment files.
 
-1. Make sure you have a PostgreSQL database set up.
-2. Update your `apps/web/.env` file with your PostgreSQL connection details.
+At minimum, the web application requires configuration for:
 
-3. Apply the schema to your database:
+- PostgreSQL database connection.
+- Authentication secrets and configuration.
+- OpenRouter integration, where applicable.
+
+Refer to the application's environment schema for the exact variable names and requirements.
+
+**Important:** Never commit API keys, database credentials, authentication secrets, or other sensitive environment variables to version control.
+
+### Database Setup
+
+After configuring the database connection, apply the database schema:
 
 ```bash
 pnpm run db:push
 ```
 
-Then, run the development server:
+### Run the Development Server
+
+Start the development environment:
 
 ```bash
 pnpm run dev
 ```
 
-Open [http://localhost:3001](http://localhost:3001) in your browser to see the fullstack application.
+The web application should be available at:
 
-## UI Customization
-
-React web apps in this stack share shadcn/ui primitives through `packages/ui`.
-
-- Change design tokens and global styles in `packages/ui/src/styles/globals.css`
-- Update shared primitives in `packages/ui/src/components/*`
-- Adjust shadcn aliases or style config in `packages/ui/components.json` and `apps/web/components.json`
-
-### Add more shared components
-
-Run this from the project root to add more primitives to the shared UI package:
-
-```bash
-npx shadcn@latest add accordion dialog popover sheet table -c packages/ui
+```text
+http://localhost:3001
 ```
 
-Import shared components like this:
+---
 
-```tsx
-import { Button } from "@Main/ui/components/button";
-```
+## Development Scripts
 
-### Add app-specific blocks
+Some useful commands available in the repository:
 
-If you want to add app-specific blocks instead of shared primitives, run the shadcn CLI from `apps/web`.
+| Command | Description |
+|---|---|
+| `pnpm install` | Install project dependencies |
+| `pnpm run dev` | Start development applications |
+| `pnpm run dev:web` | Start the web application |
+| `pnpm run build` | Build applications |
+| `pnpm run check-types` | Check TypeScript types |
+| `pnpm run db:push` | Apply database schema changes |
+| `pnpm run db:generate` | Generate database types |
+| `pnpm run db:migrate` | Run database migrations |
+| `pnpm run db:studio` | Open the database management interface |
 
-## Environment Configuration
+Additional deployment and environment-management scripts are available in `package.json`.
 
-Each app owns its environment schema in `.env.schema`. Varlock generates `src/env.ts` during installation; run `pnpm run env:generate` after changing a schema. Commit schemas, and keep secrets in ignored env files or your deployment platform.
+---
 
-Import the generated `ENV` accessor in application code. Shared database and auth packages receive configuration or initialized clients from the application. See [Varlock's monorepo guide](https://varlock.dev/guides/monorepos/).
+## Project Status
 
-Bun's automatic env loading is disabled in `bunfig.toml`; the framework integration or server bootstrap loads Varlock. Node deployments must include Varlock and its dependencies alongside the app schema.
+Nexus Tutoring is an actively developed project.
 
-Run standalone Node/Bun tools that use Varlock from the owning app directory so they load that app's schema and env files. `env:generate` only generates TypeScript files; it does not initialize environment values in a subsequent command.
+The core applications and several supporting systems have been implemented, but development is ongoing. Some functionality and educational content still require further refinement and expansion.
 
-## Deployment
+Areas of continued development include:
 
-### Vercel Services
+- Expanding and formalising educational content.
+- Improving contextual note retrieval and AI-assisted learning.
+- Refining the user experience across both applications.
+- Expanding learning activities and assessment functionality.
+- Improving reliability, testing, and application security.
 
-- Target: web + server
-- Config: `vercel.json`
-- Link the project first: pnpm run deploy:setup
-- Local Vercel dev: pnpm run dev:vercel
-- Sync preview env: pnpm run env:preview
-- Sync production env: pnpm run env:production
-- Dry-run check (no upload): pnpm run deploy:check
-- Preview deploy: pnpm run deploy
-- Production deploy: pnpm run deploy:prod
-  Vercel Services share project environment variables, but deploys do not upload local `.env` files automatically. Link the project with `vercel link`, then run the env sync command before your first deploy (otherwise the deployment starts with no env vars), or pass one-off envs with `vercel deploy -e KEY=value`.
-  Pass Vercel CLI flags to the env sync command directly, for example: `pnpm run env:production --scope your-team`.
+The project is intended to evolve alongside feedback and further development.
 
-For more details, see the guide on [Deploying to Vercel](https://www.better-t-stack.dev/docs/guides/vercel).
+---
 
-## Project Structure
+## Motivation
 
-```
-Main/
-├── apps/
-│   └── web/         # Fullstack application (Next.js)
-├── packages/
-│   ├── ui/          # Shared shadcn/ui components and styles
-│   ├── auth/        # Authentication configuration & logic
-│   └── db/          # Database schema & queries
-```
+Nexus Tutoring is built around a simple idea: students should have access to learning tools that help them understand concepts, not merely retrieve answers.
 
-## Available Scripts
+The project combines software engineering, database design, mobile development, and applied AI to explore how a more integrated learning environment could work.
 
-- `pnpm run dev`: Start all applications in development mode
-- `pnpm run build`: Build all applications
-- `pnpm run dev:web`: Start only the web application
-- `pnpm run check-types`: Check TypeScript types across all apps
-- `pnpm run db:push`: Push schema changes to database
-- `pnpm run db:generate`: Generate database client/types
-- `pnpm run db:migrate`: Run database migrations
-- `pnpm run db:studio`: Open database studio UI
-- `cd apps/web && pnpm run generate-pwa-assets`: Generate PWA assets
-- `pnpm run deploy:setup`: Link this repo to a Vercel project (first-time setup)
-- `pnpm run dev:vercel`: Run the Vercel Services dev environment locally
-- `pnpm run env:preview`: Sync local env files to the Vercel preview environment
-- `pnpm run env:production`: Sync local env files to the Vercel production environment
-- `pnpm run deploy`: Create a Vercel preview deployment
-- `pnpm run deploy:prod`: Deploy to Vercel production
-- `pnpm run deploy:check`: Dry-run a deploy to preview framework detection and included files without uploading
+It is an ongoing independent development project, conceived and directed with a focus on building a practical application rather than a standalone demonstration of a particular technology.
 
-## Better Auth Schema Generation
+---
 
-After changing auth plugins or schema options, run `pnpm run auth:generate` from the project root. The script runs the Better Auth CLI through `varlock run` from the owning app directory, loading the auth instance from `src/services.ts`. Review the schema changes, then use your ORM's migration workflow to apply them.
+**Built by [Yusuf Mohammed Seedat](https://github.com/yusufwav)**
