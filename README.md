@@ -139,18 +139,9 @@ The Android application also provides interactive practice, answer explanations,
 
 The repository contains the web application and shared backend packages. The Android application is maintained in a separate branch.
 
-```text
-nexus/
-├── apps/
-│   └── web/             # Next.js web application
-│
-├── packages/
-│   ├── ui/              # Shared UI components
-│   ├── auth/            # Authentication configuration
-│   └── db/              # Database schema and queries
-│
-└── ...
-```
+<p align="center">
+  <img src="Diagram.png" width="100%" />
+</p>
 
 The Android implementation is available in the `mobile` branch.
 
