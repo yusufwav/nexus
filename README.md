@@ -95,9 +95,9 @@ User-provided AI provider keys are encrypted using AES-256-GCM before being stor
 ### Android Application
 
 <p align="center">
-  <img src="Mobile Login.jpg" width="33%" />
-  <img src="Mobile Home.jpg" width="33%" />
-  <img src="Mobile Tutor.jpg" width="33%" />
+  <img src="Mobile Login.jpg" width="32%" />
+  <img src="Mobile Home.jpg" width="32%" />
+  <img src="Mobile Tutor.jpg" width="32%" />
 </p>
 
 The Android application is built separately using Expo and React Native, with an emphasis on local-first functionality.
